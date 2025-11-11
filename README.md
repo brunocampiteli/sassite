@@ -1,41 +1,102 @@
 # Landing Page SaaS - Completo
 
-SaaS para criação automática de landing pages usando IA (OpenAI GPT-4).
+SaaS completa para criação automática de landing pages usando IA (OpenAI GPT-4) com autenticação, banco de dados e gerenciamento de sites.
 
 ## 🚀 Funcionalidades
 
+### ✅ Implementadas
 - ✅ Formulário completo para dados do negócio
 - ✅ Geração de landing page com IA (OpenAI GPT-4)
 - ✅ Preview em tempo real do site gerado
 - ✅ Download do HTML completo
 - ✅ Design responsivo e moderno
-- ✅ Suporte a múltiplas categorias de negócio
-- ✅ Integração com redes sociais e contatos
+- ✅ **Autenticação completa (Email/Senha + Google OAuth)**
+- ✅ **Banco de dados PostgreSQL (Supabase)**
+- ✅ **Dashboard para gerenciar sites**
+- ✅ **Sistema de salvamento automático**
+- ✅ **CRUD completo de sites**
+
+### 🔜 Próximas Features
+- 🔜 Editor visual drag-and-drop
+- 🔜 Sistema de pagamentos (Stripe)
+- 🔜 Domínios personalizados
+- 🔜 Analytics e métricas
+- 🔜 Templates pré-definidos
 
 ## 📋 Pré-requisitos
 
 - Node.js 18+ instalado
 - Conta na OpenAI com API Key
+- Conta no Supabase (gratuita)
 
-## 🔧 Instalação
+## 🔧 Instalação Rápida
 
-1. **Instale o Node.js** (se ainda não tiver):
-   - Baixe em: https://nodejs.org/
-   - Versão recomendada: 18.x ou superior
+### 1. Instale o Node.js
+Baixe em: https://nodejs.org/ (versão 18 ou superior)
 
-2. **Instale as dependências**:
+### 2. Clone/Baixe o projeto e instale dependências
 ```bash
 npm install
 ```
 
-3. **Configure a API Key da OpenAI**:
-   - Crie um arquivo `.env.local` na raiz do projeto
-   - Adicione sua chave da OpenAI:
-```
+### 3. Configure o Supabase (Banco de Dados)
+
+**📖 Siga o guia completo:** [SUPABASE.md](./SUPABASE.md)
+
+**Resumo rápido:**
+1. Acesse https://supabase.com e crie um projeto
+2. Copie a Connection String (Database URL)
+3. Adicione no arquivo `.env.local`
+
+### 4. Configure as variáveis de ambiente
+
+Crie um arquivo `.env.local` na raiz do projeto:
+
+```env
+# OpenAI (obtenha em: https://platform.openai.com/api-keys)
 OPENAI_API_KEY=sk-sua-chave-aqui
+
+# Supabase Database (veja SUPABASE.md)
+DATABASE_URL=postgresql://postgres:senha@db.xxx.supabase.co:5432/postgres
+
+# NextAuth (gere com: openssl rand -base64 32)
+NEXTAUTH_SECRET=string_aleatoria_segura
+NEXTAUTH_URL=http://localhost:3000
+
+# Google OAuth (opcional)
+GOOGLE_CLIENT_ID=seu_google_client_id
+GOOGLE_CLIENT_SECRET=seu_google_client_secret
 ```
 
-   - Para obter sua chave: https://platform.openai.com/api-keys
+### 5. Criar as tabelas no banco
+
+```bash
+npx prisma generate
+npx prisma db push
+```
+
+### 6. Rodar o projeto
+
+```bash
+npm run dev
+```
+
+Acesse: http://localhost:3000
+
+## 📚 Guias Detalhados
+
+- **[SUPABASE.md](./SUPABASE.md)** - Como configurar o banco de dados
+- **[DEPLOY.md](./DEPLOY.md)** - Como fazer deploy na Vercel
+
+## 🌐 Deploy na Vercel
+
+**📖 Guia completo:** [DEPLOY.md](./DEPLOY.md)
+
+**Resumo:**
+1. Suba o código para o GitHub
+2. Conecte o repositório na Vercel
+3. Configure as variáveis de ambiente
+4. Deploy automático! 🎉
 
 ## 🏃 Como Executar
 
